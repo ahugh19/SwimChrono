@@ -25,7 +25,17 @@ If you plan to commit it, keep it **under GitHub's 100 MB per-file limit**.
 One row per swimmer per frame. `frameId` is the video frame index
 (`video time in seconds × framerate`), and `swimmerId` is the lane index
 starting at 0. Use a shipped file such as
-`public/csv/paris24-women-free-final-50m.csv` as a column reference.
+`public/csv/paris24-men-back-final-100m.csv` as a column reference.
+
+> **One-lap races.** The shipped 50 m file had to be repaired: the pipeline
+> assumed the first lap goes right to left and produced distance columns
+> as if the race had two laps. `node scripts/repairSingleLapCsv.mjs
+> public/csv/<file>.csv --distance 50 --write` rebuilds `distanceSwam`,
+> `distanceRemaining`, `averageSpeed`, `estimatedCompletionTime`,
+> `currentLeader` and `distanceToLeader` from the tracked position
+> (`x_middle`); run it without `--write` first to see what it would change.
+> Check `distanceSwam` of a new CSV before shipping it: it must grow from 0
+> to the race distance and never exceed it.
 
 The authoritative column/event specification is the `formats.csv.swimflow`
 format in the [sportsdata](https://github.com/centralelyon/sportsdata)

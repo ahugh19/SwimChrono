@@ -162,6 +162,9 @@ function TriggerDrawer(props: TriggerDrawerProps) {
         style={{ maxWidth: 330 }}
         autoComplete="off"
       >
+        <Paragraph type="secondary" style={{ fontSize: 12, marginBottom: 12 }}>
+          Conditions are checked on the race leader. <Text code>raceProgress</Text> (% of the race distance), <Text code>distanceRemaining</Text>, <Text code>lapProgress</Text> (m since the last wall) and <Text code>distanceToNextTurn</Text> (no value on the last lap, so never in a one-lap race) are computed from the race distance and the lap length, so a trigger built on them means the same thing in a 50 m and in a 200 m race. <Text code>distanceSwam</Text> is an absolute distance.
+        </Paragraph>
         <Form.List name={triggerFormListName}>
           {(fields, { add, remove }) => (
             <div style={{ display: 'flex', rowGap: 16, flexDirection: 'column' }}>

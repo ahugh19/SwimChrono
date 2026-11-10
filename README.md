@@ -148,7 +148,10 @@ public/
                      # trigger-recommendations.json (yarn build:recommendations)
 
 scripts/
-└── buildTriggerRecommendations.mjs   # aggregates the review annotations
+├── buildTriggerRecommendations.mjs   # aggregates the review annotations
+├── recomputeExampleIntervals.mjs     # recomputes the intervals stored in the examples and
+│                                     # prints how each example transfers to the other races
+└── repairSingleLapCsv.mjs            # fixes the distance columns of a one-lap race CSV
 
 src/
 ├── pages/           # route entries (Home = authoring tool, LabelTool, Visualization)
@@ -181,7 +184,8 @@ src/
 ├── types/           # shared types + zod schema for imported configurations
 ├── utils/
 │   ├── values.tsx            # constants, visualization catalog, editable elements
-│   ├── index.tsx             # trigger interval computation, helpers
+│   ├── index.tsx             # formatting, colors, flags and other helpers
+│   ├── trigger.ts            # trigger interval computation (pure; also used by the scripts)
 │   ├── raceInfo.ts           # race name / record label / event label from metadata
 │   ├── triggerRecommendation.ts # recommendations from the review summary
 │   ├── timecode.ts           # mm:ss:ff parsing and formatting
@@ -226,6 +230,10 @@ Export with the visualizations rendered in
 * A "Fit race" button next to the zoom slider fits the race to the timeline (with a small gap before the race start); the header's Import/Export group is labeled "File".
 * Import is a menu too: upload a configuration, or open "About the JSON format", a dialog with a highlighted example and a field reference of the configuration file. Exported JSON is pretty-printed. Importing keeps hand-edited intervals instead of recomputing them.
 * Switching the video mid-session refits the timeline to the new race. An example can only be loaded on a video of its sport: in the Example list the examples of the other sport are grayed out, with a hover title naming the matching video, and a swimming example is refused on the climbing video and vice versa; the Data list of the controller panel grays out the data of the other sport the same way; selecting the climbing video loads the Climbing example by itself once the video's data is in, and switching back to a swimming video while it is loaded returns to the default single layer, without a warning. The climbing line visualization no longer crashes the page on a swimming video. Layers that share a uuid (older example files did) get fresh ids on import, and the shipped examples were fixed. A note under the climbing video says it is a first test of the approach on another sport.
+* Triggers that carry over between races. Four subjects are computed from the race metadata instead of read from a data column: `raceProgress` (% of the race distance), `distanceRemaining` (m), `lapProgress` (m since the last wall) and `distanceToNextTurn` (m, no value on the last lap, so never in a one-lap race). The Olympic Style and Pac-man examples now use them: "Top3's speed" runs from 25% to 50% of the race, the record badges from 85% to the finish, the split layers in the last 10 m before each turn and 5 s after it. Loaded on the 200 m they follow the race instead of the first 50 m, and on the 50 m the turn layers show "no match" instead of pretending to cover the whole race. `node scripts/recomputeExampleIntervals.mjs` prints the resulting intervals of every example on every race.
+* Trigger evaluation: "equal to" on a number also matches when the value crosses the target between two frames, so a gap in the data cannot skip a threshold; a start+end segment whose end condition still holds at the last frame runs to the end of the data instead of being dropped; the trigger panel explains the derived subjects.
+* Timeline: a layer whose triggers never fire on the loaded race shows "no match" (and nothing on the video) instead of a whole-race bar; the legend has an entry for it.
+* Data: the distance columns of `paris24-women-free-final-50m.csv` were wrong. The processing pipeline assumed the first lap goes right to left, inserted a fake 45 m sprint at the start, counted the real lap on top of it (53 to 92 m in a 50 m race) and added another sprint to 139 m before the finish; distanceRemaining went negative and the leader, gaps, average speed and estimated finish followed. `scripts/repairSingleLapCsv.mjs` rebuilds these columns from the tracked position (`x_middle`) and recomputes the derived ones; the other columns are untouched.
 
 ### 1.5.0
 

@@ -372,6 +372,7 @@ const LayerPanel = forwardRef((props: LayerPanelProps, ref) => {
                     <div className={styles.legendRow}><span className={styles.legendBar}><i style={{ background: palette.accent, width: 5 }} /><i className={styles.legendEnd} style={{ background: palette.accent, width: 5 }} /></span><span><b>Handles</b>: drag the edges to change the start or the end, drag the middle to move the bar.</span></div>
                     <div className={styles.legendRow}><span className={styles.legendBar} style={{ background: palette.backgroundPreStart, opacity: 0.9 }} /><span><b>Shaded area</b>: before the race start.</span></div>
                     <div className={styles.legendRow}><span className={styles.legendBar} /><span><b>"whole race"</b>: layer without triggers, shown from the race start to the end of the video.</span></div>
+                    <div className={styles.legendRow}><span className={styles.legendBar} style={{ background: "transparent" }} /><span><b>"no match"</b>: the layer has triggers but none of them fires on this video, so it is never shown. Edit the triggers or load a race they were made for.</span></div>
                   </div>
                 }
               >

@@ -123,14 +123,14 @@
     "intervalList": [
       {
         "triggerConfig": {
-          "name": "trigger of turn",
+          "name": "after the turn",
           "triggerType": "start+duration",
-          "subjectEnd": "duration",
-          "compareEnd": "equal to (=)",
           "priority": 1,
           "subjectStart": "event",
           "compareStart": "equal to (=)",
           "valueStart": "turn",
+          "subjectEnd": "duration",
+          "compareEnd": "equal to (=)",
           "valueEnd": 5
         },
         "startFrame": 3579,
@@ -144,14 +144,14 @@
     ],
     "triggerCompList": [
       {
-        "name": "trigger of turn",
+        "name": "after the turn",
         "triggerType": "start+duration",
-        "subjectEnd": "duration",
-        "compareEnd": "equal to (=)",
         "priority": 1,
         "subjectStart": "event",
         "compareStart": "equal to (=)",
         "valueStart": "turn",
+        "subjectEnd": "duration",
+        "compareEnd": "equal to (=)",
         "valueEnd": 5
       }
     ],
@@ -203,10 +203,10 @@
     "intervalList": [
       {
         "triggerConfig": {
-          "name": "trigger of swim distance",
+          "name": "race 95% + 2.5 s",
           "triggerType": "start+duration",
           "priority": 1,
-          "subjectStart": "distanceSwam",
+          "subjectStart": "raceProgress",
           "compareStart": "equal to (=)",
           "valueStart": 95,
           "subjectEnd": "duration",
@@ -224,10 +224,10 @@
     ],
     "triggerCompList": [
       {
-        "name": "trigger of swim distance",
+        "name": "race 95% + 2.5 s",
         "triggerType": "start+duration",
         "priority": 1,
-        "subjectStart": "distanceSwam",
+        "subjectStart": "raceProgress",
         "compareStart": "equal to (=)",
         "valueStart": 95,
         "subjectEnd": "duration",
@@ -297,43 +297,43 @@
     "intervalList": [
       {
         "triggerConfig": {
-          "name": "during turn",
+          "name": "last 10 m before a turn",
           "triggerType": "start+end",
-          "subjectEnd": "distanceSwam",
-          "compareEnd": "equal to (=)",
           "priority": 1,
-          "subjectStart": "distanceSwam",
-          "compareStart": "equal to (=)",
-          "valueStart": 40,
-          "valueEnd": 60
+          "subjectStart": "distanceToNextTurn",
+          "compareStart": "smaller than or equal to (<=)",
+          "valueStart": 10,
+          "subjectEnd": "distanceToNextTurn",
+          "compareEnd": "smaller than or equal to (<=)",
+          "valueEnd": 10
         },
-        "startFrame": 3286,
+        "startFrame": 3289,
         "endFrame": 3829,
-        "relativeStartMoment": 65.72,
+        "relativeStartMoment": 65.78,
         "relativeEndMoment": 76.58,
-        "duration": 10.86,
+        "duration": 10.799999999999997,
         "isMerged": true,
         "mergedTriggers": [
           {
-            "name": "during turn",
+            "name": "last 10 m before a turn",
             "triggerType": "start+end",
-            "subjectEnd": "distanceSwam",
-            "compareEnd": "equal to (=)",
             "priority": 1,
-            "subjectStart": "distanceSwam",
-            "compareStart": "equal to (=)",
-            "valueStart": 40,
-            "valueEnd": 60
+            "subjectStart": "distanceToNextTurn",
+            "compareStart": "smaller than or equal to (<=)",
+            "valueStart": 10,
+            "subjectEnd": "distanceToNextTurn",
+            "compareEnd": "smaller than or equal to (<=)",
+            "valueEnd": 10
           },
           {
-            "name": "trigger of turn",
+            "name": "after the turn",
             "triggerType": "start+duration",
-            "subjectEnd": "duration",
-            "compareEnd": "equal to (=)",
             "priority": 1,
             "subjectStart": "event",
             "compareStart": "equal to (=)",
             "valueStart": "turn",
+            "subjectEnd": "duration",
+            "compareEnd": "equal to (=)",
             "valueEnd": 5
           }
         ]
@@ -341,25 +341,25 @@
     ],
     "triggerCompList": [
       {
-        "name": "during turn",
+        "name": "last 10 m before a turn",
         "triggerType": "start+end",
-        "subjectEnd": "distanceSwam",
-        "compareEnd": "equal to (=)",
         "priority": 1,
-        "subjectStart": "distanceSwam",
-        "compareStart": "equal to (=)",
-        "valueStart": 40,
-        "valueEnd": 60
+        "subjectStart": "distanceToNextTurn",
+        "compareStart": "smaller than or equal to (<=)",
+        "valueStart": 10,
+        "subjectEnd": "distanceToNextTurn",
+        "compareEnd": "smaller than or equal to (<=)",
+        "valueEnd": 10
       },
       {
-        "name": "trigger of turn",
+        "name": "after the turn",
         "triggerType": "start+duration",
-        "subjectEnd": "duration",
-        "compareEnd": "equal to (=)",
         "priority": 1,
         "subjectStart": "event",
         "compareStart": "equal to (=)",
         "valueStart": "turn",
+        "subjectEnd": "duration",
+        "compareEnd": "equal to (=)",
         "valueEnd": 5
       }
     ],
@@ -403,43 +403,43 @@
     "intervalList": [
       {
         "triggerConfig": {
-          "name": "before turn",
+          "name": "last 10 m before a turn",
           "triggerType": "start+end",
-          "subjectEnd": "distanceSwam",
-          "compareEnd": "equal to (=)",
           "priority": 1,
-          "subjectStart": "distanceSwam",
-          "compareStart": "equal to (=)",
-          "valueStart": 40,
-          "valueEnd": 50
+          "subjectStart": "distanceToNextTurn",
+          "compareStart": "smaller than or equal to (<=)",
+          "valueStart": 10,
+          "subjectEnd": "distanceToNextTurn",
+          "compareEnd": "smaller than or equal to (<=)",
+          "valueEnd": 10
         },
-        "startFrame": 3286,
+        "startFrame": 3289,
         "endFrame": 3829,
-        "relativeStartMoment": 65.72,
+        "relativeStartMoment": 65.78,
         "relativeEndMoment": 76.58,
-        "duration": 10.86,
+        "duration": 10.799999999999997,
         "isMerged": true,
         "mergedTriggers": [
           {
-            "name": "before turn",
+            "name": "last 10 m before a turn",
             "triggerType": "start+end",
-            "subjectEnd": "distanceSwam",
-            "compareEnd": "equal to (=)",
             "priority": 1,
-            "subjectStart": "distanceSwam",
-            "compareStart": "equal to (=)",
-            "valueStart": 40,
-            "valueEnd": 50
+            "subjectStart": "distanceToNextTurn",
+            "compareStart": "smaller than or equal to (<=)",
+            "valueStart": 10,
+            "subjectEnd": "distanceToNextTurn",
+            "compareEnd": "smaller than or equal to (<=)",
+            "valueEnd": 10
           },
           {
-            "name": "trigger of turn",
+            "name": "after the turn",
             "triggerType": "start+duration",
-            "subjectEnd": "duration",
-            "compareEnd": "equal to (=)",
             "priority": 1,
             "subjectStart": "event",
             "compareStart": "equal to (=)",
             "valueStart": "turn",
+            "subjectEnd": "duration",
+            "compareEnd": "equal to (=)",
             "valueEnd": 5
           }
         ]
@@ -447,26 +447,26 @@
     ],
     "triggerCompList": [
       {
-        "name": "trigger of turn",
+        "name": "after the turn",
         "triggerType": "start+duration",
-        "subjectEnd": "duration",
-        "compareEnd": "equal to (=)",
         "priority": 1,
         "subjectStart": "event",
         "compareStart": "equal to (=)",
         "valueStart": "turn",
+        "subjectEnd": "duration",
+        "compareEnd": "equal to (=)",
         "valueEnd": 5
       },
       {
-        "name": "before turn",
+        "name": "last 10 m before a turn",
         "triggerType": "start+end",
-        "subjectEnd": "distanceSwam",
-        "compareEnd": "equal to (=)",
         "priority": 1,
-        "subjectStart": "distanceSwam",
-        "compareStart": "equal to (=)",
-        "valueStart": 40,
-        "valueEnd": 50
+        "subjectStart": "distanceToNextTurn",
+        "compareStart": "smaller than or equal to (<=)",
+        "valueStart": 10,
+        "subjectEnd": "distanceToNextTurn",
+        "compareEnd": "smaller than or equal to (<=)",
+        "valueEnd": 10
       }
     ],
     "embeddedVis": {
@@ -533,35 +533,35 @@
     "intervalList": [
       {
         "triggerConfig": {
-          "name": "near end",
+          "name": "race 70% to 90%",
           "triggerType": "start+end",
-          "subjectEnd": "distanceSwam",
-          "compareEnd": "equal to (=)",
           "priority": 1,
-          "subjectStart": "distanceSwam",
-          "compareStart": "equal to (=)",
+          "subjectStart": "raceProgress",
+          "compareStart": "greater than or equal to (>=)",
           "valueStart": 70,
+          "subjectEnd": "raceProgress",
+          "compareEnd": "smaller than or equal to (<=)",
           "valueEnd": 90
         },
-        "startFrame": 4056,
-        "endFrame": 4656,
-        "relativeStartMoment": 81.12,
-        "relativeEndMoment": 93.12,
-        "duration": 12,
+        "startFrame": 4059,
+        "endFrame": 4653,
+        "relativeStartMoment": 81.18,
+        "relativeEndMoment": 93.06,
+        "duration": 11.88,
         "isMerged": false,
         "mergedTriggers": []
       }
     ],
     "triggerCompList": [
       {
-        "name": "near end",
+        "name": "race 70% to 90%",
         "triggerType": "start+end",
-        "subjectEnd": "distanceSwam",
-        "compareEnd": "equal to (=)",
         "priority": 1,
-        "subjectStart": "distanceSwam",
-        "compareStart": "equal to (=)",
+        "subjectStart": "raceProgress",
+        "compareStart": "greater than or equal to (>=)",
         "valueStart": 70,
+        "subjectEnd": "raceProgress",
+        "compareEnd": "smaller than or equal to (<=)",
         "valueEnd": 90
       }
     ],
@@ -612,14 +612,14 @@
     "intervalList": [
       {
         "triggerConfig": {
-          "name": "trigger of turn",
+          "name": "after the turn",
           "triggerType": "start+duration",
-          "subjectEnd": "duration",
-          "compareEnd": "equal to (=)",
           "priority": 1,
           "subjectStart": "event",
           "compareStart": "equal to (=)",
           "valueStart": "turn",
+          "subjectEnd": "duration",
+          "compareEnd": "equal to (=)",
           "valueEnd": 5
         },
         "startFrame": 3579,
@@ -633,14 +633,14 @@
     ],
     "triggerCompList": [
       {
-        "name": "trigger of turn",
+        "name": "after the turn",
         "triggerType": "start+duration",
-        "subjectEnd": "duration",
-        "compareEnd": "equal to (=)",
         "priority": 1,
         "subjectStart": "event",
         "compareStart": "equal to (=)",
         "valueStart": "turn",
+        "subjectEnd": "duration",
+        "compareEnd": "equal to (=)",
         "valueEnd": 5
       }
     ],
@@ -706,69 +706,80 @@
     "intervalList": [
       {
         "triggerConfig": {
-          "name": "near end",
+          "name": "last 15% of the race",
           "triggerType": "start+end",
-          "subjectEnd": "distanceSwam",
-          "compareEnd": "equal to (=)",
           "priority": 1,
-          "subjectStart": "distanceSwam",
-          "compareStart": "equal to (=)",
+          "subjectStart": "raceProgress",
+          "compareStart": "greater than or equal to (>=)",
           "valueStart": 85,
-          "valueEnd": 100
+          "subjectEnd": "distanceRemaining",
+          "compareEnd": "greater than (>)",
+          "valueEnd": 0
         },
-        "startFrame": 4498,
+        "startFrame": 4501,
         "endFrame": 4977,
-        "relativeStartMoment": 89.96,
+        "relativeStartMoment": 90.02,
         "relativeEndMoment": 99.54,
-        "duration": 9.580000000000013,
+        "duration": 9.52000000000001,
         "isMerged": true,
         "mergedTriggers": [
           {
-            "name": "near end",
+            "name": "last 15% of the race",
             "triggerType": "start+end",
-            "subjectEnd": "distanceSwam",
-            "compareEnd": "equal to (=)",
             "priority": 1,
-            "subjectStart": "distanceSwam",
-            "compareStart": "equal to (=)",
+            "subjectStart": "raceProgress",
+            "compareStart": "greater than or equal to (>=)",
             "valueStart": 85,
-            "valueEnd": 100
+            "subjectEnd": "distanceRemaining",
+            "compareEnd": "greater than (>)",
+            "valueEnd": 0
           },
           {
-            "name": "after end",
+            "name": "finish + 2 s",
             "triggerType": "start+duration",
-            "subjectEnd": "duration",
-            "compareEnd": "equal to (=)",
             "priority": 1,
             "subjectStart": "event",
             "compareStart": "equal to (=)",
             "valueStart": "finish",
+            "subjectEnd": "duration",
+            "compareEnd": "equal to (=)",
             "valueEnd": 2
+          },
+          {
+            "name": "last 15% of the race",
+            "triggerType": "start+end",
+            "priority": 1,
+            "subjectStart": "raceProgress",
+            "compareStart": "greater than or equal to (>=)",
+            "valueStart": 85,
+            "subjectEnd": "distanceRemaining",
+            "compareEnd": "greater than (>)",
+            "valueEnd": 0
           }
         ]
       }
     ],
     "triggerCompList": [
       {
-        "name": "near end",
+        "name": "last 15% of the race",
         "triggerType": "start+end",
-        "subjectEnd": "distanceSwam",
-        "compareEnd": "equal to (=)",
         "priority": 1,
-        "subjectStart": "distanceSwam",
-        "compareStart": "equal to (=)",
+        "subjectStart": "raceProgress",
+        "compareStart": "greater than or equal to (>=)",
         "valueStart": 85,
-        "valueEnd": 100
+        "subjectEnd": "distanceRemaining",
+        "compareEnd": "greater than (>)",
+        "valueEnd": 0
       },
       {
-        "name": "after end",
+        "name": "finish + 2 s",
         "triggerType": "start+duration",
-        "subjectEnd": "duration",
-        "compareEnd": "equal to (=)",
         "priority": 1,
         "subjectStart": "event",
         "compareStart": "equal to (=)",
         "valueStart": "finish",
+        "subjectEnd": "duration",
+        "compareEnd": "equal to (=)",
         "valueEnd": 2
       }
     ],
@@ -828,69 +839,80 @@
     "intervalList": [
       {
         "triggerConfig": {
-          "name": "near end",
+          "name": "last 15% of the race",
           "triggerType": "start+end",
-          "subjectEnd": "distanceSwam",
-          "compareEnd": "equal to (=)",
           "priority": 1,
-          "subjectStart": "distanceSwam",
-          "compareStart": "equal to (=)",
+          "subjectStart": "raceProgress",
+          "compareStart": "greater than or equal to (>=)",
           "valueStart": 85,
-          "valueEnd": 100
+          "subjectEnd": "distanceRemaining",
+          "compareEnd": "greater than (>)",
+          "valueEnd": 0
         },
-        "startFrame": 4498,
+        "startFrame": 4501,
         "endFrame": 4977,
-        "relativeStartMoment": 89.96,
+        "relativeStartMoment": 90.02,
         "relativeEndMoment": 99.54,
-        "duration": 9.580000000000013,
+        "duration": 9.52000000000001,
         "isMerged": true,
         "mergedTriggers": [
           {
-            "name": "near end",
+            "name": "last 15% of the race",
             "triggerType": "start+end",
-            "subjectEnd": "distanceSwam",
-            "compareEnd": "equal to (=)",
             "priority": 1,
-            "subjectStart": "distanceSwam",
-            "compareStart": "equal to (=)",
+            "subjectStart": "raceProgress",
+            "compareStart": "greater than or equal to (>=)",
             "valueStart": 85,
-            "valueEnd": 100
+            "subjectEnd": "distanceRemaining",
+            "compareEnd": "greater than (>)",
+            "valueEnd": 0
           },
           {
-            "name": "after end",
+            "name": "finish + 2 s",
             "triggerType": "start+duration",
-            "subjectEnd": "duration",
-            "compareEnd": "equal to (=)",
             "priority": 1,
             "subjectStart": "event",
             "compareStart": "equal to (=)",
             "valueStart": "finish",
+            "subjectEnd": "duration",
+            "compareEnd": "equal to (=)",
             "valueEnd": 2
+          },
+          {
+            "name": "last 15% of the race",
+            "triggerType": "start+end",
+            "priority": 1,
+            "subjectStart": "raceProgress",
+            "compareStart": "greater than or equal to (>=)",
+            "valueStart": 85,
+            "subjectEnd": "distanceRemaining",
+            "compareEnd": "greater than (>)",
+            "valueEnd": 0
           }
         ]
       }
     ],
     "triggerCompList": [
       {
-        "name": "near end",
+        "name": "last 15% of the race",
         "triggerType": "start+end",
-        "subjectEnd": "distanceSwam",
-        "compareEnd": "equal to (=)",
         "priority": 1,
-        "subjectStart": "distanceSwam",
-        "compareStart": "equal to (=)",
+        "subjectStart": "raceProgress",
+        "compareStart": "greater than or equal to (>=)",
         "valueStart": 85,
-        "valueEnd": 100
+        "subjectEnd": "distanceRemaining",
+        "compareEnd": "greater than (>)",
+        "valueEnd": 0
       },
       {
-        "name": "after end",
+        "name": "finish + 2 s",
         "triggerType": "start+duration",
-        "subjectEnd": "duration",
-        "compareEnd": "equal to (=)",
         "priority": 1,
         "subjectStart": "event",
         "compareStart": "equal to (=)",
         "valueStart": "finish",
+        "subjectEnd": "duration",
+        "compareEnd": "equal to (=)",
         "valueEnd": 2
       }
     ],
@@ -950,35 +972,35 @@
     "intervalList": [
       {
         "triggerConfig": {
-          "name": "trigger of swim distance",
+          "name": "race 25% to 50%",
           "triggerType": "start+end",
           "priority": 1,
-          "subjectStart": "distanceSwam",
-          "compareStart": "equal to (=)",
+          "subjectStart": "raceProgress",
+          "compareStart": "greater than or equal to (>=)",
           "valueStart": 25,
-          "subjectEnd": "distanceSwam",
-          "compareEnd": "equal to (=)",
+          "subjectEnd": "raceProgress",
+          "compareEnd": "smaller than or equal to (<=)",
           "valueEnd": 50
         },
-        "startFrame": 2880,
-        "endFrame": 3580,
-        "relativeStartMoment": 57.6,
-        "relativeEndMoment": 71.6,
-        "duration": 14,
+        "startFrame": 2882,
+        "endFrame": 3579,
+        "relativeStartMoment": 57.64,
+        "relativeEndMoment": 71.58,
+        "duration": 13.94,
         "isMerged": false,
         "mergedTriggers": []
       }
     ],
     "triggerCompList": [
       {
-        "name": "trigger of swim distance",
+        "name": "race 25% to 50%",
         "triggerType": "start+end",
         "priority": 1,
-        "subjectStart": "distanceSwam",
-        "compareStart": "equal to (=)",
+        "subjectStart": "raceProgress",
+        "compareStart": "greater than or equal to (>=)",
         "valueStart": 25,
-        "subjectEnd": "distanceSwam",
-        "compareEnd": "equal to (=)",
+        "subjectEnd": "raceProgress",
+        "compareEnd": "smaller than or equal to (<=)",
         "valueEnd": 50
       }
     ],
@@ -1028,35 +1050,35 @@
     "intervalList": [
       {
         "triggerConfig": {
-          "name": "trigger of swim distance",
+          "name": "race 75% to 94%",
           "triggerType": "start+end",
           "priority": 1,
-          "subjectStart": "distanceSwam",
-          "compareStart": "equal to (=)",
+          "subjectStart": "raceProgress",
+          "compareStart": "greater than or equal to (>=)",
           "valueStart": 75,
-          "subjectEnd": "distanceSwam",
-          "compareEnd": "equal to (=)",
+          "subjectEnd": "raceProgress",
+          "compareEnd": "smaller than or equal to (<=)",
           "valueEnd": 94
         },
-        "startFrame": 4200,
-        "endFrame": 4773,
-        "relativeStartMoment": 84,
-        "relativeEndMoment": 95.46,
-        "duration": 11.46,
+        "startFrame": 4204,
+        "endFrame": 4770,
+        "relativeStartMoment": 84.08,
+        "relativeEndMoment": 95.4,
+        "duration": 11.32,
         "isMerged": false,
         "mergedTriggers": []
       }
     ],
     "triggerCompList": [
       {
-        "name": "trigger of swim distance",
+        "name": "race 75% to 94%",
         "triggerType": "start+end",
         "priority": 1,
-        "subjectStart": "distanceSwam",
-        "compareStart": "equal to (=)",
+        "subjectStart": "raceProgress",
+        "compareStart": "greater than or equal to (>=)",
         "valueStart": 75,
-        "subjectEnd": "distanceSwam",
-        "compareEnd": "equal to (=)",
+        "subjectEnd": "raceProgress",
+        "compareEnd": "smaller than or equal to (<=)",
         "valueEnd": 94
       }
     ],

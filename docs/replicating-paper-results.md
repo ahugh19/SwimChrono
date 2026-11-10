@@ -24,6 +24,15 @@ The authoring interface that opens is the tool shown in **Figure 4** of the pape
 
 The screenshot in **Figure 4c** was taken from this playback.
 
+The triggers of the shipped examples are written in race-relative terms
+(`raceProgress` in % of the race distance, `distanceToNextTurn`, the `turn`
+and `finish` events), so the same configuration can be loaded on the 50 m
+and 200 m races: "Top3's speed" then runs from 25% to 50% of that race, and
+the layers tied to a turn show "no match" on the 50 m, which has none. The
+paper used absolute distances for the 100 m; both give the same intervals
+on that race. `node scripts/recomputeExampleIntervals.mjs` prints the
+intervals of every example on every race.
+
 ## 3. Figure 5 — Case 3 (Pac-man and Acceleration)
 
 With the same video (**paris24-men-back-final-100m**) selected:

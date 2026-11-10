@@ -145,9 +145,24 @@ export const SUBJECT_POOLSIDE = "distanceToPoolSide"
 export const SUBJECT_acceleration = "acceleration"
 export const SUBJECT_distanceToLeader = "distanceToLeader"
 export const SUBJECT_event = "event"
+// Subjects derived from the race metadata (distance, lap length) rather
+// than read from a data column. A trigger built on them means the same
+// thing in a 50 m and in a 200 m race, so example designs carry over.
+export const SUBJECT_raceProgress = "raceProgress"           // % of the race distance swum by the leader
+export const SUBJECT_distanceRemaining = "distanceRemaining" // m left to the finish
+export const SUBJECT_lapProgress = "lapProgress"             // m swum in the current lap (0 at each wall)
+export const SUBJECT_distanceToNextTurn = "distanceToNextTurn" // m to the next turn; undefined on the last lap (and in a one-lap race)
+
+export const derivedSubjectList = [
+  SUBJECT_raceProgress, SUBJECT_distanceRemaining, SUBJECT_lapProgress, SUBJECT_distanceToNextTurn
+]
 
 export const subjectListUnitMeter = [
-  SUBJECT_distanceSwam, SUBJECT_x_middle, SUBJECT_POOLSIDE, SUBJECT_distanceToLeader
+  SUBJECT_distanceSwam, SUBJECT_distanceRemaining, SUBJECT_lapProgress, SUBJECT_distanceToNextTurn, SUBJECT_x_middle, SUBJECT_POOLSIDE, SUBJECT_distanceToLeader
+]
+
+export const subjectListUnitPercent = [
+  SUBJECT_raceProgress
 ]
 
 export const subjectListUnitSecond = [
@@ -165,6 +180,10 @@ export const subjectListUnitMeterPerSquareSecond = [
 
 export const optionsSubjectNoDuration = [
   SUBJECT_distanceSwam,
+  SUBJECT_raceProgress,
+  SUBJECT_distanceRemaining,
+  SUBJECT_lapProgress,
+  SUBJECT_distanceToNextTurn,
   SUBJECT_x_middle,
   SUBJECT_POOLSIDE,
   SUBJECT_acceleration,

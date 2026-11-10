@@ -1,6 +1,6 @@
-import { VisBboxType, UrlType, VideoType, VisType, EventType, CameraShotType, VideoMetaDataType, TriggerFormProps, SwimmerVideoFrameType, VisIntervalType, SwimmerStatsType, SwimmerVideoDataType, GlobalSettingType } from "../types"
+import { VisBboxType, UrlType, VideoType, VisType, EventType, CameraShotType, VideoMetaDataType, GlobalSettingType } from "../types"
 import _ from "lodash";
-import { COMPARE_EQUAL, COMPARE_GREATER, COMPARE_GREATER_AND_EQUAL, COMPARE_SMALLER, COMPARE_SMALLER_AND_EQUAL, TRIGGER_COMP_START_END, TRIGGER_COMP_START_DURATION, subjectListUnitMeter, subjectListUnitSecond, subjectListUnitMeterPerSquareSecond, subjectListUnitMeterPerSecond, videoMetaDataList, DEFAULTSwimFlow2GLOBAL_blur, DEFAULTSwimFlow2GLOBAL_minDuration } from "./values";
+import { COMPARE_EQUAL, COMPARE_GREATER, COMPARE_GREATER_AND_EQUAL, COMPARE_SMALLER, COMPARE_SMALLER_AND_EQUAL, subjectListUnitMeter, subjectListUnitSecond, subjectListUnitMeterPerSquareSecond, subjectListUnitMeterPerSecond, subjectListUnitPercent, videoMetaDataList, DEFAULTSwimFlow2GLOBAL_blur, DEFAULTSwimFlow2GLOBAL_minDuration } from "./values";
 import { useEffect, useRef } from 'react';
 import { message } from "./feedback"
 import { flagBE, flagGB, flagCA, flagCH, flagESP, flagFR, flagIT, flagNL, flagRSA, flagUS, flagGRE, flagCHN, flagJPN } from "./flag";
@@ -217,205 +217,8 @@ export function getSymbol(compareStr: string) {
   return res
 }
 
-export function compare(a: any, operator: string, b: any): boolean {
-  if (operator === COMPARE_EQUAL || operator === "=") {
-    if (typeof a === "string") {
-      return a === b
-    } else {
-      return Math.abs(a - b) <= 0.1;
-    }
-  } else if (operator === COMPARE_GREATER_AND_EQUAL || operator === ">=") {
-    return a >= b;
-  } else if (operator === COMPARE_SMALLER_AND_EQUAL || operator === "<=") {
-    return a <= b;
-  } else if (operator === COMPARE_GREATER || operator === ">") {
-    return a > b;
-  } else if (operator === COMPARE_SMALLER || operator === "<") {
-    return a < b;
-  } else {
-    throw new Error(`Unsupported operator: ${operator}`);
-  }
-};
-
-export function getLeaderKeyInOneFrame(frame: SwimmerVideoFrameType) {
-  let maxDistanceSwam = -1;
-  let keyOfMaxDistance = null;
-  // Walk each key/value pair.
-  for (const [key, value] of Object.entries(frame)) {
-    if (value.distanceSwam > maxDistanceSwam) {
-      maxDistanceSwam = value.distanceSwam;
-      keyOfMaxDistance = key as unknown as number;
-    }
-  }
-
-  return keyOfMaxDistance;
-}
-
-export function getMyKeyInOneFrame(frame: SwimmerVideoFrameType) {
-  return 3;
-}
-
-export function getMaxFrame(frames: SwimmerVideoDataType) {
-  // Pull every key, parse as number, return the maximum.
-  const maxKey: number = Math.max(...Object.keys(frames).map(key => parseInt(key, 10)));
-  return maxKey
-}
-
-// On overlap, keep only the higher-priority interval.
-export function clearIntervals(intervals: VisIntervalType[]) {
-  // The input array is already ordered by layer priority, so we don't sort here.
-  let result: VisIntervalType[] = [];
-
-  // Iterate each layer.
-  intervals.forEach((current) => {
-    let isAdded = false;
-
-    // Walk the result list and check whether the current layer overlaps any existing entry.
-    for (let i = 0; i < result.length; i++) {
-      let { startFrame, endFrame } = result[i];
-      result[i].triggerConfig = current.triggerConfig
-      // The current layer overlaps an existing interval.
-      if (!(current.endFrame < startFrame || current.startFrame > endFrame)) {
-        // The existing entry already has higher priority; nothing to update.
-        // Bail out of the inner loop.
-        isAdded = true;
-        break;
-      }
-    }
-
-    // No overlap with any existing interval — append to the result list.
-    if (!isAdded) {
-      result.push(current);
-    }
-  });
-
-  // Return the resolved list.
-  return result;
-}
-
-// Compute the union (merge contiguous / nearby intervals).
-function mergeIntervals(intervals: VisIntervalType[], videoMetaData: VideoMetaDataType) {
-  if (intervals.length === 0) return [];
-
-  // Sort by start time.
-  intervals.sort((a, b) => a.startFrame - b.startFrame);
-
-  let result = [intervals[0]];
-
-  for (let i = 1; i < intervals.length; i++) {
-    const prev = result[result.length - 1];
-    const current = intervals[i];
-
-    // If the current interval starts before (or right after) the previous one ends, merge them.
-    if (current.startFrame <= prev.endFrame || (current.startFrame - prev.endFrame) <= 50) {
-      prev.endFrame = Math.max(prev.endFrame, current.endFrame); // expand to the later end
-      prev.relativeEndMoment = Math.max(prev.relativeEndMoment, current.relativeEndMoment)
-      prev.duration = (prev.endFrame / videoMetaData.framerate) - (prev.startFrame / videoMetaData.framerate)
-      prev.isMerged = true
-      prev.mergedTriggers = prev.mergedTriggers.length > 0 ? [...prev.mergedTriggers, current.triggerConfig] : [prev.triggerConfig, current.triggerConfig]
-    } else {
-      result.push(current);
-    }
-  }
-
-  console.log(result)
-  return result;
-}
-
-// Map the user-selected subject onto its raw data field.
-export function getSwimmerValue(swimmer: SwimmerStatsType, triggerSubject: string) {
-  let value = swimmer[triggerSubject]
-  return value
-}
-
-export function calIntervalByTrigger(videoMetaData: VideoMetaDataType, frames: SwimmerVideoDataType, triggerFormValues: TriggerFormProps | null) {
-  console.log(videoMetaData, frames, triggerFormValues)
-
-  if (!triggerFormValues) return []
-  if (!triggerFormValues.triggerCompList) return []
-  // sort by priority
-  triggerFormValues.triggerCompList.sort((a, b) => (a.priority as number) - (b.priority as number))
-  const intervals: VisIntervalType[] = []
-  triggerFormValues.triggerCompList.forEach((triggerConfig, i) => {
-    let startFrame: number | undefined = undefined;
-    let endFrame: number | undefined = undefined;
-    let inActiveSegment = false; // whether we're currently inside a matched segment
-    const minIntervalFrames = Math.round(videoMetaData.framerate * 0.2); // require at least 0.2 s of frames
-
-    console.log(triggerConfig);
-
-    for (const [frameId, frame] of Object.entries(frames)) {
-      if (!frame) continue;
-
-      const leaderAttributeValue = frame[getLeaderKeyInOneFrame(frame) as number]?.[triggerConfig.subjectStart];
-      const frameNumber = parseInt(frameId, 10);
-
-      // Step 1: find the first frame that matches the start condition.
-      if (!inActiveSegment && compare(leaderAttributeValue, triggerConfig.compareStart, triggerConfig.valueStart)) {
-        startFrame = frameNumber;
-        inActiveSegment = true; // entered an active segment
-        continue;
-      }
-
-      // Step 2: while inside the active segment, keep extending endFrame as long as the end condition holds.
-      if (startFrame !== undefined && inActiveSegment) {
-        if (triggerConfig.triggerType === TRIGGER_COMP_START_END) {
-          if (compare(leaderAttributeValue, triggerConfig.compareEnd, triggerConfig.valueEnd)) {
-            endFrame = frameNumber; // keep advancing so endFrame stays at the latest matching frame
-          } else if (endFrame !== undefined) {
-            // First frame that fails the end condition — the previous one was the real endFrame.
-            if (endFrame >= startFrame + minIntervalFrames) {
-              intervals.push({
-                triggerConfig,
-                startFrame,
-                endFrame,
-                relativeStartMoment: startFrame / videoMetaData.framerate,
-                relativeEndMoment: endFrame / videoMetaData.framerate,
-                duration: (endFrame - startFrame) / videoMetaData.framerate,
-                isMerged: false,
-                mergedTriggers: [],
-              });
-            }
-
-            // Reset and wait for the next start.
-            startFrame = undefined;
-            endFrame = undefined;
-            inActiveSegment = false;
-          }
-        } else if (triggerConfig.triggerType === TRIGGER_COMP_START_DURATION) {
-          endFrame = startFrame + videoMetaData.framerate * (triggerConfig.valueEnd as number);
-          endFrame = Math.min(endFrame, getMaxFrame(frames)); // clamp to the last frame
-
-          if (frameNumber >= endFrame) {
-            if (endFrame >= startFrame + minIntervalFrames) {
-              intervals.push({
-                triggerConfig,
-                startFrame,
-                endFrame,
-                relativeStartMoment: startFrame / videoMetaData.framerate,
-                relativeEndMoment: endFrame / videoMetaData.framerate,
-                duration: (endFrame - startFrame) / videoMetaData.framerate,
-                isMerged: false,
-                mergedTriggers: [],
-              });
-            }
-
-            startFrame = undefined;
-            endFrame = undefined;
-            inActiveSegment = false;
-          }
-        }
-      }
-    }
-
-  })
-
-
-  console.log(`initial intervals:`, intervals);
-  // console.log(`final intervals: ${JSON.stringify(clearIntervals(intervals))}`);
-  // console.log("final intervals", JSON.parse(JSON.stringify(mergeIntervals(intervals, videoMetaData))));
-  return mergeIntervals(intervals, videoMetaData)
-}
+// Trigger evaluation lives in ./trigger; re-exported so existing imports keep working.
+export { compare, reaches, getTriggerSubjectValue, getLeaderKeyInOneFrame, getMyKeyInOneFrame, getMaxFrame, clearIntervals, getSwimmerValue, calIntervalByTrigger } from "./trigger"
 
 export function useDeepEffect(callback: any, dependencies: any) {
   const currentDependenciesRef = useRef();
@@ -431,6 +234,7 @@ export function useDeepEffect(callback: any, dependencies: any) {
 // Unit shown next to a trigger value, derived from the selected subject.
 export function getNumberUnit(subjectName: string | undefined) {
   if (!subjectName) return ""
+  if (subjectListUnitPercent.indexOf(subjectName) !== -1) return "%"
   if (subjectListUnitMeter.indexOf(subjectName) !== -1) return "m"
   if (subjectListUnitMeterPerSecond.indexOf(subjectName) !== -1) return "m/s"
   if (subjectListUnitMeterPerSquareSecond.indexOf(subjectName) !== -1) return "m/s²"
@@ -441,6 +245,7 @@ export function getNumberUnit(subjectName: string | undefined) {
 // Sensible spinner step per unit (metres and seconds in tenths, speeds in hundredths).
 export function getNumberStep(subjectName: string | undefined) {
   const unit = getNumberUnit(subjectName)
+  if (unit === "%") return 1
   if (unit === "m" || unit === "s") return 0.1
   if (unit === "m/s" || unit === "m/s²") return 0.01
   return 1

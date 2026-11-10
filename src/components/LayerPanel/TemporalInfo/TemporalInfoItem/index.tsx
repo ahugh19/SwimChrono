@@ -1,4 +1,4 @@
-import { Line, Rect } from 'react-konva';
+import { Line, Rect, Text } from 'react-konva';
 import { KonvaEventObject } from 'konva/lib/Node';
 import DurationRect, { IntervalEdge } from './DurationRect';
 import { LayerType, VisIntervalType } from '../../../../types';
@@ -52,6 +52,9 @@ function TemporalInfoItem(props: TemporalInfoItemProps) {
   }
 
   const hasIntervals = !!layer.intervalList && layer.intervalList.length > 0
+  // Triggers that never fire on this video: nothing is shown, and the row
+  // says so instead of pretending to cover the whole race.
+  const neverFires = !hasIntervals && !!layer.triggerCompList && layer.triggerCompList.length > 0
 
   return (
     <>
@@ -80,7 +83,17 @@ function TemporalInfoItem(props: TemporalInfoItemProps) {
         listening={false}
       />
       {
-        !hasIntervals && layer.embeddedVis?.visName
+        neverFires
+          ? <Text
+            x={scaleX(raceStart) + 8}
+            y={y + durationRectHeight / 2 - 6}
+            text="no match: the triggers never fire on this video"
+            fontSize={11}
+            fill={palette.text}
+            opacity={0.75}
+            listening={false}
+          />
+          : !hasIntervals && layer.embeddedVis?.visName
           ? (() => {
             const { start, end } = draftFor(0, raceStart, videoEnd)
             return <DurationRect
