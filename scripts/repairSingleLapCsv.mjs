@@ -20,8 +20,11 @@
 // their speed and acceleration are copied from the adjacent real frame.
 // Then, for every row: distanceRemaining, averageSpeed and
 // estimatedCompletionTime are recomputed from the repaired distance, and
-// currentLeader / distanceToLeader are recomputed per frame. All other
-// columns are kept verbatim.
+// currentLeader / distanceToLeader are recomputed per frame. The record
+// pace positions (x_world, x_olympic, x_personal, x_national) were laid
+// out right to left like that fake first lap, so they are mirrored to run
+// with the swimmers; a pace that has finished stays at the finish wall
+// (<distance>). All other columns are kept verbatim.
 import { readFileSync, writeFileSync } from "node:fs"
 
 const args = process.argv.slice(2)
@@ -117,6 +120,17 @@ for (const rs of byFrame.values()) {
     if (r[col.event] === "finish") { put(r, "currentLeader", ""); put(r, "distanceToLeader", ""); continue }
     put(r, "currentLeader", `${Number(leader[col.swimmerId])}.0`)
     put(r, "distanceToLeader", round(lead - num(r, "distanceSwam"), 6))
+  }
+}
+
+// ---- record pace lines: same direction as the swimmers
+const paceCols = ["x_world", "x_olympic", "x_personal", "x_national"].filter((c) => c in col)
+for (const r of rows) {
+  for (const c of paceCols) {
+    const v = num(r, c)
+    if (!Number.isFinite(v)) continue
+    const mirrored = v === distance ? distance : Math.min(distance, Math.max(0, distance - v))
+    put(r, c, mirrored)
   }
 }
 

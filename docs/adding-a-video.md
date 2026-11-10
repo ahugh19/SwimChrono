@@ -33,7 +33,9 @@ starting at 0. Use a shipped file such as
 > public/csv/<file>.csv --distance 50 --write` rebuilds `distanceSwam`,
 > `distanceRemaining`, `averageSpeed`, `estimatedCompletionTime`,
 > `currentLeader` and `distanceToLeader` from the tracked position
-> (`x_middle`); run it without `--write` first to see what it would change.
+> (`x_middle`) and mirrors the record pace lines (`x_world`, `x_olympic`,
+> `x_personal`, `x_national`) to run with the swimmers; run it without
+> `--write` first to see what it would change.
 > Check `distanceSwam` of a new CSV before shipping it: it must grow from 0
 > to the race distance and never exceed it.
 
